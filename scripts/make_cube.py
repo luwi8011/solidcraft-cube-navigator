@@ -107,8 +107,12 @@ def snapshot(name, regions, tris, solid):
     q = lambda p: tuple(max(-UNIT, min(UNIT, round(c * UNIT))) for c in p)
     index, v, t, f = {}, [], [], []
     for pts, fid in tris:
-        for p in pts:
-            k = q(p)
+        a, b, c = (q(p) for p in pts)
+        # A sliver that collapses to a line in the stored units has no direction to look from.
+        u, w = [b[i] - a[i] for i in range(3)], [c[i] - a[i] for i in range(3)]
+        if not any((u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])):
+            continue
+        for k in (a, b, c):
             if k not in index:
                 index[k] = len(index)
                 v.extend(k)
@@ -203,8 +207,9 @@ def write_step(font: str, size: float, cut: float, depth: float, side_mm: float,
     assert writer.Write(str(path)) == IFSelect_RetDone, "STEP write failed"
 
 
-def preview(snap, path: Path):
-    """Four views of the stored snapshot, drawn here with matplotlib (painter's order)."""
+def preview(snap, path: Path, cover: Path):
+    """Pictures of the stored snapshot, drawn here with matplotlib (painter's order): four views
+    side by side, and a 1200 x 900 cover (the iso view) for the Workshop."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -227,13 +232,25 @@ def preview(snap, path: Path):
     fig = plt.figure(figsize=(12, 3.4))
     for k, (title, elev, azim) in enumerate(views):
         ax = fig.add_subplot(1, 4, k + 1, projection="3d")
-        ax.add_collection3d(Poly3DCollection(polys, facecolors=cols, edgecolors="none"))
+        ax.add_collection3d(Poly3DCollection(polys, facecolors=cols, edgecolors=cols, linewidths=0.4, antialiased=False))
         ax.set_xlim(-1, 1), ax.set_ylim(-1, 1), ax.set_zlim(-1, 1)
         ax.set_box_aspect((1, 1, 1))
         ax.view_init(elev=elev, azim=azim)
         ax.set_axis_off()
         ax.set_title(title)
     fig.savefig(path, dpi=110, bbox_inches="tight")
+    plt.close(fig)
+
+    fig = plt.figure(figsize=(12, 9), dpi=100)
+    ax = fig.add_axes((0, 0, 1, 1), projection="3d")
+    ax.add_collection3d(Poly3DCollection(polys, facecolors=cols, edgecolors=cols, linewidths=0.4, antialiased=False))
+    ax.set_xlim(-1, 1), ax.set_ylim(-1, 1), ax.set_zlim(-1, 1)
+    ax.set_box_aspect((1, 1, 1), zoom=1.1)
+    ax.set_facecolor("#e9ecef")
+    ax.view_init(elev=28, azim=-58)
+    ax.set_axis_off()
+    fig.savefig(cover, dpi=100, facecolor="#e9ecef")
+    plt.close(fig)
 
 
 def main():
@@ -253,7 +270,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "cube-navigator.solidcraft-profile.json").write_text(json.dumps(profile(snap), separators=(",", ":")) + "\n")
     write_step(a.font, size, a.chamfer, a.engrave, a.side_mm, a.out / "cube-navigator.step")
-    preview(snap, a.out / "preview.png")
+    preview(snap, a.out / "preview.png", a.out / "cover.png")
     print(f"label size {size:.3f}, {len(snap['f'])} triangles, {len(snap['v']) // 3} points, {len(regions)} faces")
 
 

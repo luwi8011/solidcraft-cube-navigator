@@ -6,12 +6,14 @@ look straight at it and fits the whole model on screen: 6 side views, 12 edge vi
 
 ![The cube from four directions](dist/preview.png)
 
+Also on the [SolidCraft Workshop](https://workshop.solidcraft.io/model/luwi8011/cube-navigator) (the design file).
+
 It uses SolidCraft's own **Custom** view navigator, which draws any body in place of the XYZ axes.
 Nothing runs beside SolidCraft, and nothing needs to be installed or uninstalled.
 
 ## Install: settings profile (one file)
 
-1. Download [`cube-navigator.solidcraft-profile.json`](dist/cube-navigator.solidcraft-profile.json).
+1. Download [`cube-navigator.solidcraft-profile.json`](https://github.com/luwi8011/solidcraft-cube-navigator/releases/latest/download/cube-navigator.solidcraft-profile.json).
 2. In SolidCraft open **Preferences › General › Settings profiles** and click **Import…**. Pick the file.
 3. Choose **Cube navigator** in **Active profile**, then click **OK**.
 
@@ -26,7 +28,7 @@ arrows and Home button.
 
 ## Install: design file (no side effects)
 
-1. Download [`cube-navigator.sc`](dist/cube-navigator.sc) and open it in SolidCraft.
+1. Download [`cube-navigator.sc`](https://github.com/luwi8011/solidcraft-cube-navigator/releases/latest/download/cube-navigator.sc) and open it in SolidCraft.
 2. Right-click the navigator in the top-right corner and choose **Custom**.
 3. Click the cube in the view. Set **Texture** to **Modeled**, then click **OK**.
 4. Optional: **Preferences › Navigation › Fit the model after a navigator view change** centres
@@ -46,6 +48,8 @@ Right-click the navigator and choose **Axes**.
 - Make your own version (colours, cut size, label size) with the generator:
   `python scripts/make_cube.py --help`. It needs [build123d](https://github.com/gumyr/build123d) and
   writes everything in `dist/`. Labels use DejaVu Sans Bold (Bitstream Vera licence).
+  `dist/cube-navigator.sc` is `dist/cube-navigator.step` imported and saved by SolidCraft 0.53:
+  `solidcraft-cli run dist/cube-navigator.step --save dist/cube-navigator.sc`.
 - Clicking a label gives the same view as clicking its side: each label is a flat face parallel to it.
 
 ## Licence

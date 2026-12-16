@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "cube-navigator",
+  "name": "Cube Navigator",
+  "kind": "model",
+  "version": "1.0.0",
+  "licence": "MIT",
+  "min_app_version": "0.53.0",
+  "summary": "Labelled view cube with cut edges and corners (26 views) for the Custom view navigator.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": ["navigation", "view-cube", "navigator", "settings-profile"],
+  "files": [
+    { "path": "dist/cube-navigator.sc", "role": "design" },
+    { "path": "dist/cube-navigator.step", "role": "preview" },
+    { "path": "dist/cover.png", "role": "image" },
+    { "path": "dist/preview.png", "role": "image" }
+  ]
+}
