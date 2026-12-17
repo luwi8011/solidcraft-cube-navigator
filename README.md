@@ -24,7 +24,7 @@ arrows and Home button.
 > **Warning: custom shortcuts.** SolidCraft 0.59 and older reset your custom keyboard shortcuts,
 > toolbar and S box favourites when they apply a profile that doesn't list them, and this profile
 > lists none. If you changed any of those, use the design file below instead. The fix is proposed
-> upstream in tangency-labs/solidcraft#ISSUE.
+> upstream: [tangency-labs/solidcraft#34089](https://github.com/tangency-labs/solidcraft/issues/34089).
 
 ## Install: design file (no side effects)
 
